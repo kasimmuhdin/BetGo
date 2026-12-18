@@ -15,11 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->alias([
             'role' => RoleMiddleware::class,
         ]);
-    $middleware->redirectUsersTo(fn (Request $request) => $request->user()->dashboardUrl());
-    $middleware->validateCsrfTokens(except: ['payments/chapa/webhook', 'payments/stripe/webhook']);    })
+
+
+        $middleware->redirectUsersTo(fn(Request $request) => $request->user()->dashboardUrl());
+        $middleware->validateCsrfTokens(except: ['payments/chapa/webhook', 'payments/stripe/webhook']);
+    })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn(Request $request) => $request->is('api/*'),

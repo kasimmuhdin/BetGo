@@ -35,7 +35,7 @@
         {{-- Email Field --}}
         <div class="au-field">
             <div class="au-label-row">
-                <label for="email" class="au-label">Email</label>
+                <label for="email" class="au-label">Email (use admin@gmail.com) for admin dashboard</label>
             </div>
             <div @class(['au-input', 'has-error' => $errors->has('email')])>
                 <i class="fa-regular fa-envelope au-ico" aria-hidden="true"></i>
@@ -53,7 +53,7 @@
 
         {{-- Password Field --}}
         <div class="au-field">
-            <label for="password" class="au-label mb-2">Password</label>
+            <label for="password" class="au-label mb-2">Password (use password: password) for admin dashboard</label>
 
             <div @class(['au-input', 'has-error' => $errors->has('password')])>
 
